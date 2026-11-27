@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /booking/confirmed/
-Disallow: /contact/confirmed/
 
 Sitemap: https://cyberflight.studio/sitemap.xml

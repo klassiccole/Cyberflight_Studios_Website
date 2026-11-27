@@ -101,6 +101,23 @@ Push to `main` (GitHub). Two deploy targets pick it up:
 
 **Cache-busting convention:** every cached asset is loaded with a query version and bumped on change — site-wide assets (`main.js?v=NN`, `site-shell.css?v=NN`, `site-pages.css?v=NN`, `noscript.css?v=NN`), homepage (`homepage.css?v=NN`), booking (`booking.css?v=NN`, `app.js?v=NN`), and every `data-include` fragment URL (`components/footer.html?v=NN`). Any change to a cached asset requires bumping that `v=` in the pages that load it — site-wide assets are referenced by ~22 pages, so a bump touches all of them. Forgetting this makes correct fixes appear broken (stale browser JS), and has wasted entire sessions before. Check it every time.
 
+## SEO conventions
+
+The site's search setup is deliberately simple; these rules keep it that way.
+
+- **Canonical tags:** every indexable page carries a self-referencing canonical immediately after the charset meta:
+  ```html
+  <link rel="canonical" href="https://cyberflight.studio/about/" />
+  ```
+  Apex domain, trailing slash, always. New pages don't ship without one.
+- **`sitemap.xml`** at the repo root lists every indexable page (no redirect sources, no confirmed pages). Adding/moving/retiring a page means updating it in the same change.
+- **`robots.txt`** at the repo root allows everything and points to the sitemap. It must NOT `Disallow` pages that carry `noindex` — a robots-blocked page can never be fetched, so Google can't read its `noindex` meta and the URL lingers in Search Console as "Blocked by robots.txt" forever. The exclusion mechanism for the confirmation pages is their own `noindex,nofollow` meta tag.
+- **Confirmed pages** (`booking/confirmed/`, `contact/confirmed/`): `noindex,nofollow` meta, no canonical, never in the sitemap. Their GSC entry reads "Excluded by 'noindex' tag" — that state is intentional and validates as Passed.
+- **Retired/moved URLs** get a 301 rule in `_redirects` (repo root). Expect a "Page with redirect" row in GSC afterward; it is informational, cannot pass validation by design, and needs no action.
+- **`404.html`** at the repo root is load-bearing: its presence switches Cloudflare Pages from SPA fallback (serve the homepage HTML for ANY unknown path with a 200) to real 404 responses. Without it, every junk URL becomes a homepage duplicate. Never delete it.
+- **Domain canonicalization** is handled outside the repo: Cloudflare zone rules 301 `www` → apex and HTTP → HTTPS. Canonical tags assume the apex form; GSC "Duplicate without user-selected canonical" or www-URL entries usually mean one of those zone rules was disturbed.
+- **GSC practice:** submit `sitemap.xml` once under the apex property; re-validate noindex/canonical-type rows after fixing them; use URL Inspection → Request indexing sparingly (a handful of key pages, never the whole list). "Discovered / Crawled – currently not indexed" on a small site after a restructure is normal backlog and self-resolves.
+
 ## Shared fragments (components/)
 
 Shared HTML lives in `components/` so it is written once and adopted per page. No build step: each page holds a placeholder plus the loader, and the loader swaps the placeholder for the fetched fragment at runtime.
