@@ -17,7 +17,16 @@ _Last updated: 2026-12-19 - Machine: COLE-LAPTOP (Windows) - Maintained by agent
   - page carries `<meta name="robots" content="noindex, nofollow">`
   - hub card in `services/index.html` still commented out (`TEMP`)
   - To launch later: remove the redirects and noindex meta, re-add the sitemap entry, uncomment the hub card, and review the page copy/content first.
-- Cache versions: `booking/app.js?v=23`, `booking/booking.css?v=56`, `site-pages.css?v=34`, `site-shell.css?v=10` (note `booking/index.html` still loads `site-shell.css?v=7`; align on next shell CSS change).
+- Cache versions: `booking/app.js?v=23`, `booking/booking.css?v=56`, `site-pages.css?v=36`, `site-shell.css?v=10` (note `booking/index.html` still loads `site-shell.css?v=7`; align on next shell CSS change).
+
+## Gallery (2026-12-19)
+- Hub (`gallery/index.html`) renders albums as square full-bleed tiles, 3-up on desktop (2-up at ≤736px), title overlaid on the cover image, no description text. Styles: `.album-list` / `.album-card` in `site-pages.css`; title drops to 1.15rem at ≤736px.
+- Seven albums, hub order: **Portraits**, **Weddings**, **Motorcycle Bike Nights**, **Film Photos**, **Shooting Competitions**, **Airshows**, **Nature**.
+- Display names vs slugs (folders/URLs kept): Film Photos = `film/`, Shooting Competitions = `hyattshootingcompetitions/`, Airshows = `monroeairshow/`.
+- Charlotte album removed; `/gallery/charlotte/` 301s to `/gallery/` in `_redirects`.
+- All gallery media is WebP: gallery images resized to 2000px long edge (q82, never upscaled); hub covers 800×800 square (q80) named `<name>_cover.webp`. File bases: `cyclegearN`, `filmN`, `hyattN`, `monroeairshowN`, `natureN`, `weddingN`, `portraitN`.
+- Portraits album square thumbs crop to the top of the frame (`#gallery-portraits .gallery-grid > img { object-position: top; }`) so vertical portraits keep faces in view.
+- Source originals lived in `Downloads/<folder>` (not in the repo); some have been cleaned up, so future cover re-crops can be generated from the already-converted `.webp` files in the repo.
 
 ## Wedding service — what's done
 - `services/wedding/index.html` built on the shared `.packages-page` template. Sections: intro, one info box (Before / During / After Your Wedding), showcase image, CTA.
@@ -60,6 +69,7 @@ _Last updated: 2026-12-19 - Machine: COLE-LAPTOP (Windows) - Maintained by agent
 - `booking/index.html` loads `site-shell.css?v=7` while all other pages use `v=10`; align when touching shell CSS.
 - Drone page official launch content pending Cole.
 - Google may keep showing `/services/drone/` in results briefly until it recrawls the 301; Search Console Removals can speed that up.
+- Gallery slug `monroeairshow/` could be renamed to `airshows/` to match its display name ("Airshows"); deferred — would need folder rename + 301 + sitemap/canonical update.
 
 ## How to work with me
 - Keep changes scoped; show the diff or summary before committing.

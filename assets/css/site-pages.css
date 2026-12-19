@@ -94,7 +94,7 @@ Gallery
 
 /*
 Gallery page styles. The main gallery page lists albums as
-full-width cards (cover image left, title + description right).
+square tiles (title overlaid on the cover image).
 .gallery-grid is the media grid shared by the sub-gallery pages.
 */
 
@@ -102,14 +102,15 @@ full-width cards (cover image left, title + description right).
 
 .album-list {
     display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
     margin-bottom: 26px;
 }
 
 .album-card {
-    display: flex;
-    align-items: center;
-    gap: 1.75rem;
+    position: relative;
+    display: block;
+    aspect-ratio: 1 / 1;
 
     background: rgba(27, 31, 37, 0.85);
     border: 1px solid #3b414c;
@@ -120,31 +121,39 @@ full-width cards (cover image left, title + description right).
     transition: border-color 0.3s ease;
 }
 
+/* Scrim keeps the overlaid title legible over any cover image. */
+.album-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(10, 12, 15, 0.85) 0%,
+        rgba(10, 12, 15, 0.35) 45%,
+        rgba(10, 12, 15, 0) 65%
+    );
+    pointer-events: none;
+}
+
 .album-card img {
-    flex: 0 0 300px;
-    width: 300px;
-    height: 200px;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     display: block;
 
     transition: filter 0.3s ease;
 }
 
-.album-card-content {
-    flex: 1;
-    min-width: 0;
-    padding-right: 2rem;
-}
-
-.album-card-content h3 {
-    margin: 0 0 0.5rem 0;
-    color: #fff;
-    font-size: 1.3rem;
-    letter-spacing: 0.05em;
-}
-
-.album-card-content p {
+.album-card h3 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
     margin: 0;
+    padding: 1rem 1.25rem;
+    color: #fff;
+    font-size: 1.35rem;
+    letter-spacing: 0.14rem;
 }
 
 .album-card:hover {
@@ -182,6 +191,12 @@ full-width cards (cover image left, title + description right).
 
 .gallery-grid > img:hover {
     filter: brightness(1.15);
+}
+
+/* Portraits album: bias the square thumbs to the top of the frame so
+   vertical portraits keep faces in view instead of center-cropping. */
+#gallery-portraits .gallery-grid > img {
+    object-position: top;
 }
 
 /* Gallery lightbox: full-screen carousel that shows one album media
@@ -297,21 +312,16 @@ full-width cards (cover image left, title + description right).
 
 }
 
-/* Album cards - Mobile */
+/* Album cards - Tablet / Mobile */
 
 @media screen and (max-width: 736px) {
 
-    .album-card {
-        display: block;
+    .album-list {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .album-card img {
-        width: 100%;
-        height: 220px;
-    }
-
-    .album-card-content {
-        padding: 1.25rem 1.5rem 0.25rem 1.5rem;
+    .album-card h3 {
+        font-size: 1.15rem;
     }
 
 }

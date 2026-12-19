@@ -18,9 +18,9 @@ This file is the operational handbook for humans and coding agents.
 ```
 index.html                 Home page
 about/ contact/ gallery/   Static pages, one dir + index.html per clean URL
-gallery/                   charlotte, nature, film, cyclegearbikenights,
-                           hyattshootingcompetitions, monroeairshow (flat,
-                           no intermediate hubs)
+gallery/                   nature, film, cyclegearbikenights,
+                           hyattshootingcompetitions, monroeairshow, wedding,
+                           portraits (flat, no intermediate hubs)
 services/                  Graduation, Professional Portraits, Real Estate,
                            Wedding, Drone
 booking/                   Shoot-request form (the only booking flow)
@@ -159,11 +159,13 @@ Every page except the homepage renders its header tile from **one fragment** —
 
 ## Gallery structure
 
-The gallery is **flat**: `charlotte`, `nature`, `film`, `cyclegearbikenights`, `hyattshootingcompetitions`, and `monroeairshow` sit directly under `/gallery/`. The former `/gallery/events/` hub was removed and the three event galleries moved up one level:
+The gallery is **flat**: seven albums sit directly under `/gallery/` — `portraits`, `wedding`, `cyclegearbikenights`, `film`, `hyattshootingcompetitions`, `monroeairshow`, and `nature`. The former `/gallery/events/` hub was removed and the three event galleries moved up one level; the Charlotte album was retired (301 to `/gallery/`).
 
+- Hub (`gallery/index.html`) renders albums as square full-bleed tiles, 3-up (2-up on mobile), with the title overlaid on the cover image. See `.album-list` / `.album-card` in `site-pages.css`.
+- Display names differ from slugs: Film Photos = `film/`, Shooting Competitions = `hyattshootingcompetitions/`, Airshows = `monroeairshow/` (slug kept for URL stability; may later move to `airshows/` with a 301 + sitemap/canonical update).
 - Old URLs 301-redirect via `_redirects` at the repo root (Cloudflare Pages). If a gallery page moves again, add a redirect line there.
 - Canonical tags and `sitemap.xml` point at the new URLs; keep them in sync with any move.
-- Image folders mirror the page folders: `images/gallery/<name>/` (the bike-nights image folder was renamed to match its page dir).
+- Image folders mirror the page folders: `images/gallery/<name>/`. All gallery media is WebP — gallery images are resized to 2000px long edge (q82, no upscaling); hub covers are 800×800 square (q80), named `<name>_cover.webp`.
 - `images/services/` mirrors the service pages; `booking/app.js` maps each shoot type to its sidebar photo (see `PACKAGE_IMAGE` there) — those paths are load-bearing for the booking form. The professional-portraits branch reads `images/services/portraits/portrait*.webp`.
 
 ## Variables
