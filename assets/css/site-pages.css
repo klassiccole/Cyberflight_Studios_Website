@@ -337,6 +337,16 @@ Services Overview
     padding: 1.5rem;
 }
 
+.service-item h3 {
+    font-size: 1.35rem;
+    letter-spacing: 0.14rem;
+    margin-bottom: 0.5rem;
+}
+
+.service-item p {
+    margin-bottom: 0;
+}
+
 .service-item img,
 .service-item video {
     width: 100%;
@@ -487,12 +497,12 @@ Service Packages (graduation + portraits + real estate)
 
 /*
 SHARED PAGE FAMILY: the .packages-page class family is used by
-services/graduation, services/realestate, and services/portraits (which
-reuse the full template: intro, tagline, package card tiles,
-information, CTA).
+services/graduation, services/realestate, services/portraits, and
+services/wedding (which reuse the full template: intro, tagline,
+package card tiles, information, CTA).
 Some members (.packages-showcase, .packages-info-image) currently
-render only on graduation and portraits. Do not rename or trim members
-without checking all three pages.
+render only on graduation, portraits, and wedding. Do not rename or trim
+members without checking all four pages.
 */
 
 .packages-page .packages-intro {
@@ -677,6 +687,16 @@ without checking all three pages.
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
 }
 
+/* Wedding: the info image stretches to match the taller text column. */
+#service-wedding .packages-info-image {
+    align-self: stretch;
+}
+
+#service-wedding .packages-info-image img {
+    height: 100%;
+    aspect-ratio: auto;
+}
+
 .packages-info-content h2 {
     margin-top: 0;
     margin-bottom: 2rem;
@@ -780,6 +800,45 @@ without checking all three pages.
         height: auto;
     }
 
+    /* Wedding: on phones, drop the intro image between the first and
+       second paragraphs, with even spacing. */
+    #service-wedding .packages-intro {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    #service-wedding .packages-intro-content {
+        display: contents;
+    }
+
+    #service-wedding .packages-intro h1 {
+        order: 1;
+        margin: 0;
+    }
+
+    #service-wedding .packages-intro-content > p {
+        order: 2;
+        margin: 0;
+    }
+
+    #service-wedding .packages-intro-image {
+        order: 3;
+        margin: 0;
+    }
+
+    #service-wedding .packages-intro-content > div {
+        order: 4;
+    }
+
+    #service-wedding .packages-intro-content > div p {
+        margin: 0 0 1rem 0;
+    }
+
+    #service-wedding .packages-intro-content > div p:last-child {
+        margin-bottom: 0;
+    }
+
 /* Swipeable Package Cards */
 
     .packages-packages {
@@ -826,6 +885,11 @@ without checking all three pages.
         height: auto;
         aspect-ratio: 4 / 5;
         object-fit: cover;
+    }
+
+    #service-wedding .packages-info-image img {
+        height: auto;
+        aspect-ratio: 4 / 5;
     }
 
     .packages-info-content {
