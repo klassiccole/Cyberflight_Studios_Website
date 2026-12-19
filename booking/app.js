@@ -38,7 +38,6 @@ function syncGradRequired() {
   $('pp-date').disabled = !pp;
   const wed = state.shot === 'wedding';
   $('wedding-branch').hidden = !wed;
-  document.querySelectorAll('[name=wedCoverage]').forEach(el => el.disabled = !wed);
   $('wed-date').required = wed;
   $('wed-date').disabled = !wed;
   $('wed-venue').required = wed;
@@ -62,10 +61,6 @@ document.querySelectorAll('[name=rePackage]').forEach(el => el.addEventListener(
 document.querySelectorAll('[name=ppPackage]').forEach(el => el.addEventListener('change', () => {
   if (el.disabled) return;
   state.ppPackage = el.value;
-  updateSummary();
-}));
-document.querySelectorAll('[name=wedCoverage]').forEach(el => el.addEventListener('change', () => {
-  if (el.disabled) return;
   updateSummary();
 }));
 $('shot-select').addEventListener('change', () => {
@@ -143,8 +138,7 @@ function updateSummary() {
     imageKey = 'real-estate';
     whenKey = 're-date'; timeVal = TIME_LABELS[$('re-time').value];
   } else if (state.shot === 'wedding') {
-    const cov = document.querySelector('[name=wedCoverage]:checked');
-    pick = cov && cov.value === 'full' ? { spec: 'Full day \u00b7 120+ photos', price: 'By proposal' } : { spec: 'Half day \u00b7 60+ photos', price: 'By proposal' };
+    pick = { spec: 'Quoted individually for your wedding', price: 'By proposal' };
     imageKey = 'wedding';
     whenKey = 'wed-date';
   } else if (state.shot === 'portraits') {
@@ -161,6 +155,7 @@ function updateSummary() {
   $('summary-package').textContent = pick ? pick.price : '—';
   $('summary-date').textContent = whenKey ? (formatDate($(whenKey).value) ?? '—') : '—';
   $('summary-time').textContent = timeVal ?? '—';
+  $('summary-time-row').hidden = state.shot === 'wedding';
   const image = PACKAGE_IMAGE[imageKey];
   if ($('summary-image').src.split('/').pop() !== image.split('/').pop()) {
     $('summary-image').src = image;
@@ -169,6 +164,15 @@ function updateSummary() {
 }
 ['grad-date', 'grad-time', 're-date', 're-time', 'pp-date', 'pp-time', 'wed-date'].forEach(id => $(id).addEventListener('change', updateSummary));
 $('other-title').addEventListener('input', updateSummary);
+
+/* Service-page CTAs link here with ?service= so the branch opens preselected. */
+const SERVICE_PARAM_SHOTS = ['graduation', 'real-estate', 'portraits', 'wedding'];
+const requestedShot = new URLSearchParams(location.search).get('service');
+if (SERVICE_PARAM_SHOTS.includes(requestedShot)) {
+  $('shot-select').value = requestedShot;
+  state.shot = requestedShot;
+  syncGradRequired();
+}
 
 /* --- Turnstile ----------------------------------------------------------- */
 const TURNSTILE_SITEKEY = '0x4AAAAAAETDlK6Z2eQKAY43';
@@ -202,6 +206,8 @@ const SUBMIT_ERRORS = {
   'invalid_grad_count': 'Group size must be 2 – 8.',
   'invalid_date': 'Please choose a valid upcoming date.',
   'invalid_location': 'Please choose a location.',
+  'invalid_re_tier': 'Please pick a square-footage tier.',
+  'invalid_fields': 'Please review the form and send again.',
   'send_failed': "The request couldn't be sent. Try again or reach me directly.",
   'request_unavailable': "The request couldn't be sent. Try again or reach me directly.",
   'verification_failed': 'The verification failed. Refresh the page and try again.',

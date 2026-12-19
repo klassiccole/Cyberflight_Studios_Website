@@ -170,3 +170,41 @@ test('other-shoot email omits sms if phone lacks digits', () => {
 test('error class carries status', () => {
   assert.equal(new BookingError('invalid_email', 404).status, 404);
 });
+const wedding = () => ({
+  shot: 'wedding', wedDate: '2099-09-12', wedVenue: 'The Ritz Uptown',
+  wedGuests: '120', name: 'Ben', email: 'ben@example.com', phone: '7045550100',
+  contactPref: 'email', notes: ''
+});
+test('wedding request validates, prices by proposal and emails cleanly', () => {
+  const b = validateBooking(wedding());
+  assert.equal(b.shot, 'wedding');
+  assert.equal(b.gradPackage, null);
+  assert.equal(b.wedGuests, '120');
+  assert.equal(emailSubject(b), 'Shoot Request — Wedding Photography — Ben');
+  const t = emailText(b);
+  assert.match(t, /Date: Sat, Sep 12, 2099/);
+  assert.ok(!/Time of day:/.test(t));
+  assert.ok(!t.includes('null'));
+  assert.match(t, /Address: The Ritz Uptown/);
+  assert.match(t, /Guests: ~120/);
+  const h = emailHtml(b);
+  assert.ok(!/Time of day:/.test(h));
+  assert.ok(!h.includes('null'));
+  assert.match(h, /Guests: <strong>~120<\/strong>/);
+  assert.match(h, /calendar\.google\.com/);
+});
+test('wedding strips non-digits from guests and omits blank counts', () => {
+  const w = wedding();
+  w.wedGuests = 'about 90 people';
+  const b = validateBooking(w);
+  assert.equal(b.wedGuests, '90');
+  assert.match(emailText(b), /Guests: ~90/);
+  w.wedGuests = '';
+  assert.ok(!/Guests:/.test(emailText(validateBooking(w))));
+});
+test('wedding branch requires venue and a valid date', () => {
+  const v = wedding(); v.wedVenue = '  ';
+  assert.throws(() => validateBooking(v), /missing_fields/);
+  const d = wedding(); d.wedDate = '2099-02-30';
+  assert.throws(() => validateBooking(d), /invalid_date/);
+});

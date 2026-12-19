@@ -12,3 +12,8 @@
 /services/photography/*  /services/  301
 /services/videography  /services/  301
 /services/videography/*  /services/  301
+
+# Drone services are not offered yet; keep the page parked and send
+# visitors to the services hub until it is ready to publish.
+/services/drone  /services/  301
+/services/drone/*  /services/  301
