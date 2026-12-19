@@ -45,6 +45,7 @@
                 <option value="graduation">Graduation Portraits</option>
                 <option value="real-estate">Real Estate Photography</option>
                 <option value="portraits">Professional Portraits</option>
+                <option value="wedding">Wedding Photography</option>
                 <!-- Future branches drop in here: event, wedding, drone... -->
                 <option value="other">Something else</option>
               </select>
@@ -102,6 +103,18 @@
                 <div class="field"><label for="pp-time">Time of day</label><select id="pp-time" name="ppTime"><option value="flexible">No preference</option><option value="morning">Morning</option><option value="afternoon">Afternoon</option><option value="evening">Evening</option></select></div>
               </div>
               <div class="field"><label for="pp-place">Location <span class="optional">optional</span></label><input id="pp-place" name="ppPlace" maxlength="200" autocomplete="street-address" placeholder="Where should we meet?"></div>
+            </fieldset>
+            <fieldset id="wedding-branch" hidden>
+              <legend class="sr-only">Wedding photography</legend>
+              <div class="package-options">
+                <label class="package"><input type="radio" name="wedCoverage" value="half" checked><span class="package-content"><span class="package-top"><span class="package-title">Half Day</span><span class="package-description">Up to 5 hours of coverage · 60+ professionally edited photos.</span></span></label>
+                <label class="package"><input type="radio" name="wedCoverage" value="full"><span class="package-content"><span class="package-top"><span class="package-title">Full Day</span><span class="package-description">Getting ready through the last dance · 120+ professionally edited photos.</span></span></label>
+              </div>
+              <div class="field-grid">
+                <div class="field"><label for="wed-date">Wedding date <span>*</span></label><input type="date" id="wed-date" name="wedDate"></div>
+              </div>
+              <div class="field"><label for="wed-venue">Venue or location <span>*</span></label><input id="wed-venue" name="wedVenue" maxlength="200" autocomplete="street-address" placeholder="Ceremony or reception venue"></div>
+              <div class="field"><label for="wed-guests">Rough guest count <span class="optional">optional</span></label><input id="wed-guests" name="wedGuests" maxlength="10" inputmode="numeric" placeholder="e.g. 120"></div>
             </fieldset>
 
             <div class="field" id="other-branch" hidden>
