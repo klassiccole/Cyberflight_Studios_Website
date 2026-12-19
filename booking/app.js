@@ -36,6 +36,14 @@ function syncGradRequired() {
   $('pp-place').disabled = !pp;
   $('pp-date').required = pp;
   $('pp-date').disabled = !pp;
+  const wed = state.shot === 'wedding';
+  $('wedding-branch').hidden = !wed;
+  document.querySelectorAll('[name=wedCoverage]').forEach(el => el.disabled = !wed);
+  $('wed-date').required = wed;
+  $('wed-date').disabled = !wed;
+  $('wed-venue').required = wed;
+  $('wed-venue').disabled = !wed;
+  $('wed-guests').disabled = !wed;
   $('other-title').required = state.shot === 'other';
   $('other-title').disabled = $('other-branch').hidden = state.shot !== 'other';
   syncPlaceRequired();
@@ -54,6 +62,10 @@ document.querySelectorAll('[name=rePackage]').forEach(el => el.addEventListener(
 document.querySelectorAll('[name=ppPackage]').forEach(el => el.addEventListener('change', () => {
   if (el.disabled) return;
   state.ppPackage = el.value;
+  updateSummary();
+}));
+document.querySelectorAll('[name=wedCoverage]').forEach(el => el.addEventListener('change', () => {
+  if (el.disabled) return;
   updateSummary();
 }));
 $('shot-select').addEventListener('change', () => {
@@ -87,7 +99,7 @@ $('grad-place').addEventListener('change', () => {
 }));
 
 /* --- Live summary sidebar ------------------------------------------------ */
-const SHOT_LABELS = { graduation: 'Graduation Portraits', 'real-estate': 'Real Estate Photography', portraits: 'Professional Portraits', other: null };
+const SHOT_LABELS = { graduation: 'Graduation Portraits', 'real-estate': 'Real Estate Photography', portraits: 'Professional Portraits', wedding: 'Wedding Photography', other: null };
 const PACKAGE_LABELS = {
   mini: { spec: '30 minutes · 10+ photos', price: '$125' },
   standard: { spec: '60 – 90 minutes · 20 – 25+ photos', price: '$200' },
@@ -108,6 +120,7 @@ const PACKAGE_IMAGE = {
   standard: '../images/services/graduation/graduation3.webp',
   group: '../images/services/graduation/graduation4.webp',
   'real-estate': '../images/services/realestate/realestate1.webp',
+  wedding: '../images/services/wedding/wedding3.webp',
   portraits: '../images/services/portraits/portrait1.webp',
   'pp-mini': '../images/services/portraits/portrait1.webp',
   'pp-standard': '../images/services/portraits/portraits4.webp'
@@ -116,6 +129,7 @@ const SUMMARY_ALTS = {
   none: 'Photography by Cyberflight Studios',
   graduation: 'Graduation portraits by Cyberflight Studios',
   'real-estate': 'Real estate photography by Cyberflight Studios',
+  wedding: 'Wedding photography by Cyberflight Studios',
   portraits: 'Professional portraits by Cyberflight Studios'
 };
 function updateSummary() {
@@ -128,6 +142,11 @@ function updateSummary() {
     pick = RE_LABELS[state.rePackage];
     imageKey = 'real-estate';
     whenKey = 're-date'; timeVal = TIME_LABELS[$('re-time').value];
+  } else if (state.shot === 'wedding') {
+    const cov = document.querySelector('[name=wedCoverage]:checked');
+    pick = cov && cov.value === 'full' ? { spec: 'Full day \u00b7 120+ photos', price: 'By proposal' } : { spec: 'Half day \u00b7 60+ photos', price: 'By proposal' };
+    imageKey = 'wedding';
+    whenKey = 'wed-date';
   } else if (state.shot === 'portraits') {
     pick = PACKAGE_LABELS[state.ppPackage];
     imageKey = state.ppPackage === 'mini' ? 'pp-mini'
@@ -148,7 +167,7 @@ function updateSummary() {
     $('summary-image').alt = SUMMARY_ALTS[imageKey];
   }
 }
-['grad-date', 'grad-time', 're-date', 're-time', 'pp-date', 'pp-time'].forEach(id => $(id).addEventListener('change', updateSummary));
+['grad-date', 'grad-time', 're-date', 're-time', 'pp-date', 'pp-time', 'wed-date'].forEach(id => $(id).addEventListener('change', updateSummary));
 $('other-title').addEventListener('input', updateSummary);
 
 /* --- Turnstile ----------------------------------------------------------- */
